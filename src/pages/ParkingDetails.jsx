@@ -3,6 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import Header from "../component/Header";
 import Footer from "../component/Footer";
 import StarRating from "../component/StarRating";
+import { apiOrigin } from "../services/axiosConfig";
 import {
   getParkingById,
   getSlotAvailability,
@@ -13,8 +14,6 @@ import {
   updateReview,
   deleteReview
 } from "../services/allAPI";
-
-const apiOrigin = (import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/api\/?$/, "");
 
 const getTodayStr = () => {
   const now = new Date();

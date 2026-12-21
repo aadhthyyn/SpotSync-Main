@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import Header from "../component/Header";
 import OwnerSidebar from "../component/OwnerSidebar";
 import AdminNavbar from "../component/AdminNavbar";
+import { apiOrigin } from "../services/axiosConfig";
 import { getProfile, updateProfile } from "../services/allAPI";
-
-const apiOrigin = (import.meta.env.VITE_API_URL || "http://localhost:3000/api").replace(/\/api\/?$/, "");
 
 const EditProfile = () => {
   const storedUser = JSON.parse(localStorage.getItem("spotSyncUser") || "null");
