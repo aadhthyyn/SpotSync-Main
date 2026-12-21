@@ -1,17 +1,24 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Header from "../component/Header";
 import Footer from "../component/Footer";
 import { getParkings } from "../services/allAPI";
 
 const Home = () => {
   const [parkings, setParkings] = useState([]);
+  const location = useLocation();
 
   useEffect(() => {
     getParkings()
       .then((response) => setParkings(response.data.parkings || []))
       .catch(() => setParkings([]));
   }, []);
+
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+  }, [location.hash]);
 
   const totalLocations = parkings.length;
   const totalAvailableSpots = parkings.reduce(
@@ -44,19 +51,19 @@ const Home = () => {
             </p>
 
             <div className="flex flex-wrap gap-4 mt-8">
-              <a
-                href="/find-parking"
+              <Link
+                to="/find-parking"
                 className="bg-blue-600 text-white px-7 py-3.5 rounded-xl font-semibold hover:bg-blue-700"
               >
                 Find Parking →
-              </a>
+              </Link>
 
-              <a
-                href="#how-it-works"
+              <Link
+                to="#how-it-works"
                 className="border border-gray-300 text-gray-800 px-7 py-3.5 rounded-xl font-semibold hover:bg-gray-100"
               >
                 How It Works
-              </a>
+              </Link>
             </div>
 
             <div className="flex gap-8 mt-10">
@@ -161,12 +168,12 @@ const Home = () => {
 
             {/* SEARCH BUTTON */}
             <div className="flex items-end">
-              <a
-                href="/find-parking"
+              <Link
+                to="/find-parking"
                 className="w-full text-center bg-blue-600 text-white px-5 py-3 rounded-xl font-semibold hover:bg-blue-700"
               >
                 Search Parking
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -408,12 +415,12 @@ const Home = () => {
               <p className="text-gray-700">✓ Update real-time availability</p>
             </div>
 
-            <a
-              href="/register"
+            <Link
+              to="/register"
               className="inline-block bg-blue-600 text-white px-7 py-3.5 rounded-xl font-semibold mt-8 hover:bg-blue-700"
             >
               Become a Parking Partner →
-            </a>
+            </Link>
           </div>
         </div>
       </section>

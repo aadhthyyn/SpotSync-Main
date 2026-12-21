@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -18,19 +19,19 @@ const Footer = () => {
             <h3 className="text-white font-bold mb-5">Quick Links</h3>
             <div className="space-y-3 text-gray-400">
               <p>
-                <a href="/" className="hover:text-white">
+                <Link to="/" className="hover:text-white">
                   Home
-                </a>
+                </Link>
               </p>
               <p>
-                <a href="/find-parking" className="hover:text-white">
+                <Link to="/find-parking" className="hover:text-white">
                   Find Parking
-                </a>
+                </Link>
               </p>
               <p>
-                <a href="/#about" className="hover:text-white">
+                <Link to="/#about" className="hover:text-white">
                   About Us
-                </a>
+                </Link>
               </p>
             </div>
           </div>
@@ -39,19 +40,19 @@ const Footer = () => {
             <h3 className="text-white font-bold mb-5">For Users</h3>
             <div className="space-y-3 text-gray-400">
               <p>
-                <a href="/login" className="hover:text-white">
+                <Link to="/login" className="hover:text-white">
                   Login
-                </a>
+                </Link>
               </p>
               <p>
-                <a href="/register" className="hover:text-white">
+                <Link to="/register" className="hover:text-white">
                   Create Account
-                </a>
+                </Link>
               </p>
               <p>
-                <a href="/find-parking" className="hover:text-white">
+                <Link to="/find-parking" className="hover:text-white">
                   Search Parking
-                </a>
+                </Link>
               </p>
             </div>
           </div>
@@ -60,14 +61,14 @@ const Footer = () => {
             <h3 className="text-white font-bold mb-5">For Owners</h3>
             <div className="space-y-3 text-gray-400">
               <p>
-                <a href="/register" className="hover:text-white">
+                <Link to="/register" className="hover:text-white">
                   Become a Partner
-                </a>
+                </Link>
               </p>
               <p>
-                <a href="/login" className="hover:text-white">
+                <Link to="/login" className="hover:text-white">
                   Owner Login
-                </a>
+                </Link>
               </p>
             </div>
           </div>
