@@ -1,4 +1,3 @@
-import React from "react";
 
 const Footer = () => {
   return (
@@ -29,12 +28,7 @@ const Footer = () => {
                 </a>
               </p>
               <p>
-                <a href="/my-bookings" className="hover:text-white">
-                  My Bookings
-                </a>
-              </p>
-              <p>
-                <a href="#about" className="hover:text-white">
+                <a href="/#about" className="hover:text-white">
                   About Us
                 </a>
               </p>

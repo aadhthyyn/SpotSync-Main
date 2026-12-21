@@ -1,8 +1,33 @@
 
-import React from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { registerUser } from "../services/allAPI";
 
 const Register = () => {
+  const navigate = useNavigate();
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState("user");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleRegister = async () => {
+    setError("");
+    setLoading(true);
+    try {
+      const response = await registerUser({ username, email, password, role });
+      localStorage.setItem("spotSyncToken", response.data.token);
+      localStorage.setItem("spotSyncUser", JSON.stringify(response.data.user));
+      if (role === "owner") navigate("/owner/dashboard");
+      else navigate("/profile");
+    } catch (err) {
+      setError(err.response?.data?.message || "Registration failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4 py-10">
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl shadow-sm p-8">
@@ -36,6 +61,8 @@ const Register = () => {
 
           <input
             type="text"
+            value={username}
+            onChange={(event) => setUsername(event.target.value)}
             placeholder="Enter your username"
             className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:border-blue-500"
           />
@@ -48,6 +75,8 @@ const Register = () => {
 
           <input
             type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
             placeholder="Enter your email"
             className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:border-blue-500"
           />
@@ -60,6 +89,8 @@ const Register = () => {
 
           <input
             type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
             placeholder="Create your password"
             className="w-full px-4 py-3 border border-slate-200 rounded-xl outline-none focus:border-blue-500"
           />
@@ -70,13 +101,15 @@ const Register = () => {
             Select Account Type
           </label>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3">
 
             <label className="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50">
               <input
                 type="radio"
                 name="role"
                 value="user"
+                checked={role === "user"}
+                onChange={(event) => setRole(event.target.value)}
                 className="accent-blue-600 mb-2"
               />
               <p className="text-sm font-semibold text-slate-800">
@@ -92,6 +125,8 @@ const Register = () => {
                 type="radio"
                 name="role"
                 value="owner"
+                checked={role === "owner"}
+                onChange={(event) => setRole(event.target.value)}
                 className="accent-blue-600 mb-2"
               />
               <p className="text-sm font-semibold text-slate-800">
@@ -102,26 +137,12 @@ const Register = () => {
               </p>
             </label>
 
-            <label className="border border-slate-200 rounded-xl p-3 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50">
-              <input
-                type="radio"
-                name="role"
-                value="admin"
-                className="accent-blue-600 mb-2"
-              />
-              <p className="text-sm font-semibold text-slate-800">
-                Admin
-              </p>
-              <p className="text-xs text-slate-500 mt-1">
-                Manage platform
-              </p>
-            </label>
-
           </div>
         </div>
 
-        <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl">
-          Create Account
+        {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
+        <button onClick={handleRegister} disabled={loading} className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl disabled:opacity-60">
+          {loading ? "Creating account..." : "Create Account"}
         </button>
 
         <div className="flex items-center gap-4 my-6">

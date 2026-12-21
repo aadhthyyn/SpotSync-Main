@@ -1,8 +1,24 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import Header from "../component/Header";
 import Footer from "../component/Footer";
+import { getParkings } from "../services/allAPI";
 
 const Home = () => {
+  const [parkings, setParkings] = useState([]);
+
+  useEffect(() => {
+    getParkings()
+      .then((response) => setParkings(response.data.parkings || []))
+      .catch(() => setParkings([]));
+  }, []);
+
+  const totalLocations = parkings.length;
+  const totalAvailableSpots = parkings.reduce(
+    (sum, item) => sum + Number(item.availableSlots || 0),
+    0
+  );
+
   return (
     <div>
       <Header />
@@ -45,18 +61,18 @@ const Home = () => {
 
             <div className="flex gap-8 mt-10">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900">500+</h3>
+                <h3 className="text-2xl font-bold text-gray-900">{totalLocations}</h3>
                 <p className="text-gray-500 text-sm">Parking Locations</p>
               </div>
 
               <div>
-                <h3 className="text-2xl font-bold text-gray-900">10K+</h3>
-                <p className="text-gray-500 text-sm">Happy Users</p>
+                <h3 className="text-2xl font-bold text-gray-900">{totalAvailableSpots}</h3>
+                <p className="text-gray-500 text-sm">Available Spots</p>
               </div>
 
               <div>
                 <h3 className="text-2xl font-bold text-gray-900">24/7</h3>
-                <p className="text-gray-500 text-sm">Availability</p>
+                <p className="text-gray-500 text-sm">Online Booking</p>
               </div>
             </div>
           </div>
@@ -74,11 +90,19 @@ const Home = () => {
                   <p className="text-gray-500 text-sm">
                     Available parking spots
                   </p>
-                  <h3 className="text-2xl font-bold text-gray-900">24 Spots</h3>
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    {totalAvailableSpots} {totalAvailableSpots === 1 ? "Spot" : "Spots"}
+                  </h3>
                 </div>
 
-                <span className="bg-green-100 text-green-700 px-4 py-2 rounded-lg text-sm font-semibold">
-                  Available
+                <span
+                  className={`px-4 py-2 rounded-lg text-sm font-semibold ${
+                    totalAvailableSpots > 0
+                      ? "bg-green-100 text-green-700"
+                      : "bg-slate-100 text-slate-600"
+                  }`}
+                >
+                  {totalAvailableSpots > 0 ? "Available" : "No Spots"}
                 </span>
               </div>
             </div>
@@ -302,12 +326,12 @@ const Home = () => {
               your preferences.
             </p>
 
-            <a
-              href="/find-parking"
+            <Link
+              to="/ai-assistant"
               className="inline-block bg-white text-blue-700 px-7 py-3.5 rounded-xl font-bold mt-8 hover:bg-blue-50"
             >
               Explore Smart Parking →
-            </a>
+            </Link>
           </div>
 
           <div className="bg-white rounded-2xl p-6 shadow-xl">
